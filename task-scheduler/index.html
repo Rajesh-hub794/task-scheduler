@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Task Scheduler Tool</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <i class="fas fa-calendar-check"></i>
+
+            <div>
+                <h1>Task Scheduler Tool</h1>
+                <p>
+                    Organize tasks and boost productivity.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="header-actions">
+
+            <button id="darkModeBtn" class="action-btn">
+
+                <i class="fas fa-sun"></i>
+
+                <span id="themeText">
+                    Switch to Light
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard">
+
+        <!-- LEFT PANEL -->
+
+        <div class="left-panel">
+
+            <!-- ADD TASK -->
+
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-plus-circle"></i>
+                    Add New Task
+                </h2>
+
+                <form id="task-form">
+
+                    <div class="input-group">
+
+                        <label>Task Title</label>
+
+                        <input
+                            type="text"
+                            id="taskTitle"
+                            placeholder="e.g. Complete Internship Project"
+                            required>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Description</label>
+
+                        <textarea
+                            id="taskDescription"
+                            placeholder="Task details..."
+                            rows="4"></textarea>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Priority</label>
+
+                        <select id="priority">
+
+                            <option value="High">
+                                High
+                            </option>
+
+                            <option value="Medium">
+                                Medium
+                            </option>
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Due Date</label>
+
+                        <input
+                            type="date"
+                            id="dueDate"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="add-btn">
+
+                        <i class="fas fa-plus"></i>
+
+                        Add Task
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-bolt"></i>
+                    Quick Actions
+                </h2>
+
+                <div class="quick-actions">
+
+                    <button id="clearCompletedBtn">
+
+                        <i class="fas fa-trash"></i>
+
+                        Clear Completed
+
+                    </button>
+
+                    <button id="clearAllBtn">
+
+                        <i class="fas fa-broom"></i>
+
+                        Clear All
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="right-panel">
+
+            <!-- STATS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <i class="fas fa-list"></i>
+
+                    <h3>Total Tasks</h3>
+
+                    <p id="totalTasks">
+                        0
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-check-circle"></i>
+
+                    <h3>Completed</h3>
+
+                    <p id="completedTasks">
+                        0
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-clock"></i>
+
+                    <h3>Pending</h3>
+
+                    <p id="pendingTasks">
+                        0
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fas fa-chart-line"></i>
+
+                    <h3>Progress</h3>
+
+                    <p id="progressPercent">
+                        0%
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- SEARCH -->
+
+            <div class="card">
+
+                <div class="table-header">
+
+                    <h2>
+                        Task Manager
+                    </h2>
+
+                    <div class="table-controls">
+
+                        <input
+                            type="text"
+                            id="searchTask"
+                            placeholder="Search tasks...">
+
+                        <select id="filterTask">
+
+                            <option value="all">
+                                All Tasks
+                            </option>
+
+                            <option value="completed">
+                                Completed
+                            </option>
+
+                            <option value="pending">
+                                Pending
+                            </option>
+
+                            <option value="High">
+                                High Priority
+                            </option>
+
+                            <option value="Medium">
+                                Medium Priority
+                            </option>
+
+                            <option value="Low">
+                                Low Priority
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- TASK LIST -->
+
+            <div class="card">
+
+                <h2>
+                    <i class="fas fa-tasks"></i>
+                    Task List
+                </h2>
+
+                <div id="taskList">
+
+                    <div class="empty-state">
+
+                        <i class="fas fa-tasks"></i>
+
+                        <h3>No Tasks Yet</h3>
+
+                        <p>
+                            Add your first task to get started.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+
+    Developed by Sonu • Task Scheduler Tool
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
